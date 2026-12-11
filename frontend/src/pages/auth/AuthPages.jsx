@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -14,6 +14,7 @@ const loginSchema = z.object({
 export const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [error, setError] = useState('');
   const {
     register,
@@ -26,21 +27,30 @@ export const LoginPage = () => {
     try {
       const data = await login(values);
       const role = data.user.role;
-      if (role === 'admin') navigate('/admin/dashboard');
-      else if (role === 'supplier') navigate('/supplier/dashboard');
-      else navigate('/customer/dashboard');
+      const redirectTo = searchParams.get('redirect');
+      if (redirectTo && redirectTo.startsWith(`/${role}/`)) {
+        navigate(redirectTo);
+      } else if (role === 'admin') {
+        navigate('/admin/dashboard');
+      } else if (role === 'supplier') {
+        navigate('/supplier/dashboard');
+      } else {
+        navigate('/customer/dashboard');
+      }
     } catch (err) {
       setError(err.message);
     }
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-14">
+    <div className="max-w-md mx-auto px-4 py-16">
       <Card>
-        <CardBody className="space-y-5">
+        <CardBody className="p-6 sm:p-8 space-y-5">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Sign In to CraftConnect AI</h1>
-            <p className="text-xs text-slate-500 mt-1">Access your Corporate Buyer, Supplier, or Admin portal.</p>
+            <h1 className="text-xl font-semibold text-stone-900">Sign In to CraftConnect AI</h1>
+            <p className="text-xs text-stone-500 mt-1">
+              Access your Corporate Buyer, Supplier, or Admin portal.
+            </p>
           </div>
           {error && <AlertBanner type="error" message={error} />}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -50,7 +60,7 @@ export const LoginPage = () => {
               {isSubmitting ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
-          <div className="pt-3 border-t border-slate-100 text-xs text-slate-600 flex justify-between">
+          <div className="pt-4 border-t border-stone-100 text-xs text-stone-600 flex flex-wrap justify-between gap-2">
             <Link to="/register/customer" className="text-forest-800 font-medium hover:underline">
               Register Corporate Buyer
             </Link>
@@ -106,10 +116,12 @@ export const RegisterCustomerPage = () => {
   return (
     <div className="max-w-xl mx-auto px-4 py-12">
       <Card>
-        <CardBody className="space-y-5">
+        <CardBody className="p-6 sm:p-8 space-y-5">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Corporate Buyer Registration</h1>
-            <p className="text-xs text-slate-500 mt-1">Create your company procurement account to generate AI hampers and collect quotes.</p>
+            <h1 className="text-xl font-semibold text-stone-900">Corporate Buyer Registration</h1>
+            <p className="text-xs text-stone-500 mt-1">
+              Create your company procurement account to generate AI hampers and collect quotes.
+            </p>
           </div>
           {error && <AlertBanner type="error" message={error} />}
           <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -126,6 +138,12 @@ export const RegisterCustomerPage = () => {
               </Button>
             </div>
           </form>
+          <p className="text-xs text-stone-500 text-center">
+            Already registered?{' '}
+            <Link to="/login" className="text-forest-800 font-medium hover:underline">
+              Sign In
+            </Link>
+          </p>
         </CardBody>
       </Card>
     </div>
@@ -175,10 +193,10 @@ export const RegisterSupplierPage = () => {
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
       <Card>
-        <CardBody className="space-y-5">
+        <CardBody className="p-6 sm:p-8 space-y-5">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Supplier & Manufacturer Onboarding</h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <h1 className="text-xl font-semibold text-stone-900">Supplier & Manufacturer Onboarding</h1>
+            <p className="text-xs text-stone-500 mt-1">
               New suppliers start with Pending Verification status until reviewed by Platform Admin.
             </p>
           </div>
@@ -210,6 +228,12 @@ export const RegisterSupplierPage = () => {
               </Button>
             </div>
           </form>
+          <p className="text-xs text-stone-500 text-center">
+            Already registered?{' '}
+            <Link to="/login" className="text-forest-800 font-medium hover:underline">
+              Sign In
+            </Link>
+          </p>
         </CardBody>
       </Card>
     </div>

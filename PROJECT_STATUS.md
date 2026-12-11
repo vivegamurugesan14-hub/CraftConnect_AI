@@ -68,6 +68,14 @@
   - [x] Development-only database seed script (`backend/src/seed/seed.js`)
   - [x] Deployment configs (`frontend/vercel.json`, `render.yaml`) & documentation (`README.md`, `API_DOCUMENTATION.md`)
 
+## Frontend Redesign & UI/UX Refinement (2026-12-11)
+- [x] Refined warm off-white + forest green design system (`tailwind.config.js`, `index.css`, `UI.jsx`)
+- [x] Created bespoke sustainable hamper SVG assets (`hero-hamper.svg`, `about-makers.svg`)
+- [x] Simplified navbar (`Home`, `How It Works`, `Marketplace`, `About`, `Sign In`) and shared `Footer` component (`public`, `minimal`, `dashboard` variants)
+- [x] Rebuilt exact 6-section Homepage (`LandingPage.jsx`) with Hero, 3-step How It Works, 3 Featured Products from API, and concise About section
+- [x] Preserved `?redirect=/customer/requirements` destination on Login & preserved all auth, registration, marketplace, customer, supplier, and admin workflows
+- [x] Simplified Customer, Supplier, and Admin dashboards while keeping detailed management on dedicated pages
+
 ## External Dependencies / Environment Notes
 - `GEMINI_API_KEY`: Required in `backend/.env` for live Gemini API extraction and hamper generation (deterministic fallback active when unset).
 - `MONGODB_URI`: Required for MongoDB Atlas (or `USE_IN_MEMORY_DB_FALLBACK=true` for local dev).

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+  <rect width="720" height="520" rx="20" fill="#F3F6F3"/>
+  <!-- Soft Arch Backdrop -->
+  <path d="M120 440 L120 210 C120 110 210 55 360 55 C510 55 600 110 600 210 L600 440 Z" fill="#E5ECE6"/>
+
+  <!-- Wooden Table Surface -->
+  <rect x="50" y="385" width="620" height="70" rx="10" fill="#DECBB1" stroke="#C5AE8D" stroke-width="2"/>
+
+  <!-- Organic Cotton Canvas Tote -->
+  <g transform="translate(115, 165)">
+    <path d="M40 55 C40 10, 120 10, 120 55" stroke="#B6A387" stroke-width="8" stroke-linecap="round"/>
+    <rect x="12" y="55" width="136" height="170" rx="10" fill="#FAF7F0" stroke="#D5C7B2" stroke-width="2"/>
+    <circle cx="80" cy="135" r="24" fill="#185C37" fill-opacity="0.12"/>
+    <path d="M70 140 C70 124, 92 120, 92 136 C92 146, 78 148, 70 140 Z" fill="#185C37"/>
+  </g>
+
+  <!-- Woven Jute Gift Pouch -->
+  <g transform="translate(295, 220)">
+    <path d="M18 35 L132 35 L144 168 C144 176 138 182 130 182 L20 182 C12 182 6 176 6 168 Z" fill="#C9A87C" stroke="#A88659" stroke-width="2"/>
+    <line x1="18" y1="62" x2="132" y2="62" stroke="#185C37" stroke-width="6"/>
+    <rect x="52" y="96" width="46" height="40" rx="6" fill="#FAF9F6"/>
+    <line x1="62" y1="112" x2="88" y2="112" stroke="#185C37" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="66" y1="122" x2="84" y2="122" stroke="#4D7C5F" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bamboo & Terracotta Crafts -->
+  <g transform="translate(475, 240)">
+    <rect x="10" y="45" width="88" height="118" rx="8" fill="#D5B278" stroke="#B08C52" stroke-width="2"/>
+    <line x1="10" y1="75" x2="98" y2="75" stroke="#B08C52" stroke-width="1.5"/>
+    <line x1="10" y1="125" x2="98" y2="125" stroke="#B08C52" stroke-width="1.5"/>
+    <path d="M85 88 L152 88 L142 162 L95 162 Z" fill="#C26D4A" stroke="#9E5234" stroke-width="2"/>
+    <path d="M118 88 C118 65, 102 45, 92 38" stroke="#185C37" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="95" cy="40" rx="12" ry="7" transform="rotate(-20 95 40)" fill="#2E7D52"/>
+    <path d="M118 88 C122 65, 138 48, 148 42" stroke="#185C37" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="145" cy="44" rx="12" ry="7" transform="rotate(20 145 44)" fill="#185C37"/>
+  </g>
+</svg>

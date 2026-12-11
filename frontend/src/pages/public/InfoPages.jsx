@@ -1,31 +1,49 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Cpu, Leaf, ShieldCheck, Sparkles, Truck } from 'lucide-react';
+import { CheckCircle2, Leaf } from 'lucide-react';
+import aboutMakersImg from '../../assets/about-makers.svg';
 import { AlertBanner, Button, Card, CardBody, Input, Textarea } from '../../components/common/UI';
 
 export const AboutPage = () => (
-  <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-8">
-    <div>
-      <h1 className="text-3xl font-bold text-slate-900">About CraftConnect AI</h1>
-      <p className="text-slate-600 mt-3 leading-relaxed">
-        CraftConnect AI bridges the gap between sustainability-conscious corporate buyers and verified artisans, eco-friendly manufacturers, organic producers, and sustainable packaging suppliers.
-      </p>
+  <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-12">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="lg:col-span-7 space-y-4">
+        <p className="text-xs font-semibold uppercase tracking-widest text-forest-700">About CraftConnect AI</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-stone-900">
+          Responsible Corporate Gifting, Built for Makers and Enterprises.
+        </h1>
+        <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+          CraftConnect AI is a B2B sustainable corporate gifting and procurement platform that connects organizations directly with artisans, small manufacturers, eco-friendly product makers, organic producers, and sustainable packaging suppliers.
+        </p>
+        <p className="text-sm text-stone-600 leading-relaxed">
+          Corporate teams often struggle to source verified eco-friendly gifts at scale, customize hampers, and coordinate bulk quotations. Meanwhile, sustainable makers lack direct access to enterprise procurement. CraftConnect AI bridges this gap with AI-assisted discovery and structured procurement workflows.
+        </p>
+      </div>
+      <div className="lg:col-span-5">
+        <div className="rounded-2xl overflow-hidden border border-stone-200 bg-white">
+          <img src={aboutMakersImg} alt="Sustainable makers and natural materials" className="w-full h-auto object-cover" />
+        </div>
+      </div>
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <Card className="p-5 space-y-2">
-        <Sparkles className="w-6 h-6 text-forest-800" />
-        <h3 className="font-semibold text-slate-900">AI-Assisted Curation</h3>
-        <p className="text-xs text-slate-600">Gemini understands English & Tamil gifting requirements while backend validators enforce real prices and inventory.</p>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <Card className="p-6 space-y-2">
+        <h3 className="text-sm font-semibold text-stone-900">Why Sustainable Gifting Matters</h3>
+        <p className="text-xs text-stone-600 leading-relaxed">
+          Replacing single-use corporate giveaways with reusable, organic, and biodegradable products reduces waste while supporting local craft and sustainable manufacturing ecosystems.
+        </p>
       </Card>
-      <Card className="p-5 space-y-2">
-        <ShieldCheck className="w-6 h-6 text-forest-800" />
-        <h3 className="font-semibold text-slate-900">Evidence-Backed Sustainability</h3>
-        <p className="text-xs text-slate-600">Distinguishes supplier self-declarations from admin-verified documentation so buyers procure with confidence.</p>
+      <Card className="p-6 space-y-2">
+        <h3 className="text-sm font-semibold text-stone-900">Direct Buyer–Maker Connection</h3>
+        <p className="text-xs text-stone-600 leading-relaxed">
+          Verified artisans and eco-brands receive matched corporate RFQs directly, keeping pricing transparent and capacity planning reliable.
+        </p>
       </Card>
-      <Card className="p-5 space-y-2">
-        <Truck className="w-6 h-6 text-forest-800" />
-        <h3 className="font-semibold text-slate-900">End-to-End Fulfillment</h3>
-        <p className="text-xs text-slate-600">Supports RFQs, weighted scoring, capacity reservation, sample approvals, QC inspections, and failure recovery.</p>
+      <Card className="p-6 space-y-2">
+        <h3 className="text-sm font-semibold text-stone-900">AI-Assisted Procurement</h3>
+        <p className="text-xs text-stone-600 leading-relaxed">
+          AI understands natural-language gifting requirements and recommends real database products within budget, while backend validation enforces pricing and availability.
+        </p>
       </Card>
     </div>
   </div>
@@ -33,30 +51,47 @@ export const AboutPage = () => (
 
 export const HowItWorksPage = () => {
   const workflow = [
-    'Corporate buyer submits gifting brief in natural language (English/Tamil) or structured form.',
-    'Multilingual E5 semantic search retrieves approved sustainable catalog products.',
-    'Gemini composes personalized hamper options verified against MongoDB pricing & MOQ.',
-    'Matched verified suppliers receive private RFQs and submit versioned quotations.',
-    'Transparent weighted scoring ranks eligible suppliers across Quality, Price, Capacity, Delivery & Sustainability.',
-    'Customer approves consolidated quotation, triggers optional company threshold approval, and places bulk Master Order.',
-    'Suppliers reserve monthly capacity, complete sample approval, manufacture, pass QC inspection, and deliver.',
+    'Customer creates a gifting requirement using natural language or a structured specification form.',
+    'AI understands the requirement, extracting occasion, quantity, budget, timeline, and sustainability preferences.',
+    'Platform recommends suitable, approved sustainable products from verified suppliers.',
+    'Customer customizes hampers by adjusting items, quantities, and packaging preferences.',
+    'Suppliers matching capacity, MOQ, and sustainability criteria receive private quotation requests (RFQs).',
+    'Suppliers submit private, versioned quotations with pricing, lead time, and delivery estimates.',
+    'Customer compares eligible suppliers using transparent weighted scoring across quality, price, capacity, delivery, and sustainability.',
+    'Customer approves the selected quotation and triggers any configured company threshold approval.',
+    'Corporate master order and supplier purchase orders are created with reserved production capacity.',
+    'Products undergo sample approval where required, production, quality inspection, hamper assembly, and tracked delivery.',
   ];
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-6">
-      <h1 className="text-3xl font-bold text-slate-900">How CraftConnect AI Works</h1>
-      <div className="space-y-3">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+      <div className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-widest text-forest-700">Procurement Workflow</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-stone-900">How CraftConnect AI Works</h1>
+        <p className="text-sm text-stone-600">
+          Ten structured steps from initial gifting requirement to inspected corporate delivery.
+        </p>
+      </div>
+
+      <div className="bg-white border border-stone-200 rounded-xl divide-y divide-stone-100">
         {workflow.map((step, idx) => (
-          <Card key={idx} className="p-4 flex items-start gap-4">
-            <span className="w-7 h-7 rounded-full bg-forest-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
+          <div key={idx} className="p-4 sm:px-6 flex items-start gap-4">
+            <span className="w-7 h-7 rounded-full bg-forest-800 text-white text-xs font-semibold flex items-center justify-center shrink-0">
               {idx + 1}
             </span>
-            <p className="text-sm text-slate-700 pt-1">{step}</p>
-          </Card>
+            <p className="text-sm text-stone-700 pt-1 leading-relaxed">{step}</p>
+          </div>
         ))}
       </div>
-      <Link to="/register/customer">
-        <Button>Start Your Corporate Procurement</Button>
-      </Link>
+
+      <div className="flex flex-wrap gap-3">
+        <Link to="/marketplace">
+          <Button>Explore Marketplace</Button>
+        </Link>
+        <Link to="/register/customer">
+          <Button variant="outline">Register Corporate Buyer</Button>
+        </Link>
+      </div>
     </div>
   );
 };
@@ -72,20 +107,20 @@ export const SupplierCategoriesPage = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-slate-900">Supported Supplier Categories</h1>
-        <p className="text-slate-600 mt-2">CraftConnect AI welcomes artisans, MSMEs, and established sustainable brands.</p>
+        <h1 className="text-3xl font-semibold text-stone-900">Supported Supplier Categories</h1>
+        <p className="text-sm text-stone-600 mt-2">CraftConnect AI welcomes artisans, MSMEs, and established sustainable brands.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {groups.map((g) => (
           <Card key={g.name} className="p-5 space-y-3">
-            <div className="flex items-center gap-2 text-forest-800 font-semibold">
+            <div className="flex items-center gap-2 text-forest-800 font-semibold text-sm">
               <Leaf className="w-4 h-4" />
               <h3>{g.name}</h3>
             </div>
-            <ul className="space-y-1.5 text-xs text-slate-600">
+            <ul className="space-y-1.5 text-xs text-stone-600">
               {g.items.map((it) => (
                 <li key={it} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-forest-700" />
                   {it}
                 </li>
               ))}
@@ -99,29 +134,23 @@ export const SupplierCategoriesPage = () => {
 
 export const SustainabilityPage = () => (
   <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-6">
-    <h1 className="text-3xl font-bold text-slate-900">Sustainability & Evidence Verification</h1>
-    <p className="text-slate-600 leading-relaxed">
-      Instead of opaque green scores, CraftConnect AI enforces transparent, evidence-backed sustainability classifications:
+    <h1 className="text-3xl font-semibold text-stone-900">Sustainability & Evidence Verification</h1>
+    <p className="text-sm text-stone-600 leading-relaxed">
+      CraftConnect AI separates supplier self-declarations from independently reviewed documentation so buyers can enforce clear procurement standards.
     </p>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {[
-        { title: 'Verified', desc: 'Supporting certificates or material test records reviewed and approved by Platform Admin.' },
-        { title: 'Pending Verification', desc: 'Documentation uploaded by supplier and queued for human Admin inspection.' },
-        { title: 'Supplier Declared', desc: 'Self-reported attributes clearly marked as unverified claims (capped in ranking weight).' },
-        { title: 'Mandatory Buyer Filters', desc: 'Buyers can require Verified Evidence so unverified products are excluded from AI recommendations.' },
+        { title: 'Verified', desc: 'Supporting certificates or material records reviewed and approved by Platform Admin.' },
+        { title: 'Pending Verification', desc: 'Documentation uploaded by supplier and queued for Admin inspection.' },
+        { title: 'Supplier Declared', desc: 'Self-reported attributes clearly marked as unverified claims.' },
+        { title: 'Mandatory Buyer Filters', desc: 'Buyers can require Verified Evidence so unverified items are excluded from recommendations.' },
       ].map((b) => (
         <Card key={b.title} className="p-5">
-          <h3 className="font-semibold text-forest-900">{b.title}</h3>
-          <p className="text-xs text-slate-600 mt-1.5">{b.desc}</p>
+          <h3 className="text-sm font-semibold text-forest-900">{b.title}</h3>
+          <p className="text-xs text-stone-600 mt-1.5">{b.desc}</p>
         </Card>
       ))}
     </div>
-    <Card className="p-5 bg-emerald-50/70 border-emerald-200 flex items-start gap-3">
-      <Cpu className="w-5 h-5 text-forest-800 shrink-0 mt-0.5" />
-      <p className="text-xs text-slate-700">
-        AI assists Admin reviewers by summarizing uploaded declarations, but AI never independently certifies any product or supplier as sustainable.
-      </p>
-    </Card>
   </div>
 );
 
@@ -136,12 +165,12 @@ export const ContactPage = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-14">
+    <div className="max-w-xl mx-auto px-4 sm:px-6 py-14">
       <Card>
         <CardBody className="space-y-5">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Contact CraftConnect AI</h1>
-            <p className="text-xs text-slate-600 mt-1">
+            <h1 className="text-2xl font-semibold text-stone-900">Contact CraftConnect AI</h1>
+            <p className="text-xs text-stone-500 mt-1">
               Enterprise procurement inquiries, supplier onboarding support, and sustainability verification desk.
             </p>
           </div>

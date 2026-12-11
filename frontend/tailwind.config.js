@@ -5,18 +5,19 @@ export default {
     extend: {
       colors: {
         forest: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-          950: '#052e16',
+          50: '#f3f7f4',
+          100: '#e2ece5',
+          200: '#c5d9cb',
+          600: '#1f6f43',
+          700: '#185c37',
+          800: '#144c2e',
+          900: '#0f3b24',
+          950: '#092415',
         },
+        ivory: '#FAF9F6',
       },
       fontFamily: {
-        sans: ['Inter', 'Noto Sans Tamil', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Noto Sans Tamil', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },

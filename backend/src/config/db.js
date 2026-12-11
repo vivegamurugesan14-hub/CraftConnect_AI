@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import mongoose from 'mongoose';
 import env from './env.js';
 
@@ -13,7 +15,15 @@ export const connectDB = async (uriOverride = null) => {
 
   if (env.useInMemoryDbFallback || env.nodeEnv === 'test') {
     const { MongoMemoryServer } = await import('mongodb-memory-server');
-    memoryServer = await MongoMemoryServer.create();
+    const instanceOpts = {};
+    if (process.platform === 'win32' && fs.existsSync('D:\\')) {
+      const dbPath = path.join('D:\\', 'craftconnect-mongoms-tmp', `${Date.now()}-${process.pid}`);
+      fs.mkdirSync(dbPath, { recursive: true });
+      instanceOpts.dbPath = dbPath;
+    }
+    memoryServer = await MongoMemoryServer.create({
+      instance: instanceOpts,
+    });
     const memUri = memoryServer.getUri();
     await mongoose.connect(memUri);
     return { mode: 'in-memory', uri: memUri };

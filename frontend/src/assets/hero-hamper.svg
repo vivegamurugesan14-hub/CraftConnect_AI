@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F5F0"/>
+      <stop offset="100%" stop-color="#EEF3EE"/>
+    </linearGradient>
+    <linearGradient id="kraft" x1="120" y1="220" x2="680" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8C2A3"/>
+      <stop offset="100%" stop-color="#C4A882"/>
+    </linearGradient>
+    <linearGradient id="kraftInner" x1="150" y1="220" x2="650" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE4D2"/>
+      <stop offset="100%" stop-color="#E2D2B8"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="250" y1="120" x2="340" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F6F5"/>
+      <stop offset="50%" stop-color="#DCE3DF"/>
+      <stop offset="100%" stop-color="#BCC7C1"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#144C2E" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="620" rx="24" fill="url(#bg)"/>
+  <ellipse cx="400" cy="535" rx="275" ry="26" fill="#144C2E" fill-opacity="0.07"/>
+
+  <!-- Open Gift Box Lid (Back) -->
+  <path d="M135 235 L205 150 L605 150 L665 235 Z" fill="#C9AF8B" stroke="#B69972" stroke-width="2"/>
+  <path d="M152 232 L212 162 L598 162 L648 232 Z" fill="#E7D8C2"/>
+
+  <!-- Box Base -->
+  <g filter="url(#softShadow)">
+    <rect x="135" y="235" width="530" height="275" rx="14" fill="url(#kraft)" stroke="#B0936C" stroke-width="2"/>
+    <rect x="155" y="248" width="490" height="215" rx="10" fill="url(#kraftInner)"/>
+  </g>
+
+  <!-- Shredded Eco Paper Cushioning -->
+  <path d="M168 415 Q215 395 265 415 T365 412 T465 416 T565 410 T635 418 L635 456 L168 456 Z" fill="#F6EFE4"/>
+
+  <!-- 1. Recycled Notebook + Bamboo Pen (Right-Back) -->
+  <g transform="translate(445, 195)">
+    <rect x="0" y="0" width="150" height="195" rx="10" fill="#185C37" stroke="#0F3B24" stroke-width="2"/>
+    <rect x="12" y="12" width="126" height="171" rx="6" fill="#FAF9F6" fill-opacity="0.12"/>
+    <rect x="34" y="42" width="82" height="44" rx="4" fill="#FAF9F6"/>
+    <line x1="48" y1="60" x2="102" y2="60" stroke="#185C37" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="56" y1="70" x2="94" y2="70" stroke="#4D7C5F" stroke-width="2" stroke-linecap="round"/>
+    <!-- Bamboo Pen -->
+    <rect x="160" y="28" width="14" height="145" rx="7" fill="#D5B278" stroke="#B08C52" stroke-width="1.5"/>
+    <rect x="163" y="48" width="8" height="28" rx="3" fill="#144C2E"/>
+  </g>
+
+  <!-- 2. Reusable Steel & Bamboo Lid Bottle (Left) -->
+  <g transform="translate(215, 118)">
+    <!-- Bamboo Cap -->
+    <rect x="26" y="0" width="54" height="26" rx="6" fill="#C99E67" stroke="#A67C46" stroke-width="2"/>
+    <rect x="32" y="26" width="42" height="10" fill="#B5C0BA"/>
+    <!-- Bottle Body -->
+    <rect x="12" y="36" width="82" height="250" rx="18" fill="url(#steel)" stroke="#B0BCB6" stroke-width="2"/>
+    <rect x="26" y="135" width="54" height="70" rx="6" fill="#185C37" fill-opacity="0.9"/>
+    <circle cx="53" cy="170" r="14" fill="#FAF9F6" fill-opacity="0.2"/>
+    <path d="M47 172 C47 164, 59 162, 59 170 C59 176, 52 178, 47 172 Z" fill="#FAF9F6"/>
+  </g>
+
+  <!-- 3. Handcrafted Terracotta Cup & Planter (Center-Front) -->
+  <g transform="translate(345, 290)">
+    <path d="M10 30 L108 30 L96 128 C95 135 88 140 80 140 L38 140 C30 140 23 135 22 128 Z" fill="#C26D4A" stroke="#9E5234" stroke-width="2"/>
+    <ellipse cx="59" cy="30" rx="49" ry="11" fill="#A95838" stroke="#9E5234" stroke-width="2"/>
+    <!-- Botanical Leaf Sprig -->
+    <path d="M59 30 C59 8, 44 -14, 34 -22" stroke="#185C37" stroke-width="3" stroke-linecap="round"/>
+    <path d="M59 30 C64 4, 78 -12, 92 -18" stroke="#185C37" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="36" cy="-18" rx="14" ry="8" transform="rotate(-25 36 -18)" fill="#2E7D52"/>
+    <ellipse cx="86" cy="-14" rx="14" ry="8" transform="rotate(20 86 -14)" fill="#185C37"/>
+  </g>
+
+  <!-- 4. Organic Herbal Soap Bar (Right-Front) -->
+  <g transform="translate(495, 345)">
+    <rect x="0" y="12" width="112" height="68" rx="10" fill="#E8DFCE" stroke="#CBBBA0" stroke-width="2"/>
+    <rect x="28" y="12" width="56" height="68" fill="#185C37" fill-opacity="0.12"/>
+    <rect x="36" y="28" width="40" height="36" rx="4" fill="#FAF9F6" stroke="#185C37" stroke-width="1.5"/>
+    <circle cx="56" cy="46" r="7" fill="#185C37"/>
+  </g>
+
+  <!-- Woven Jute Ribbon Front Accent -->
+  <rect x="135" y="472" width="530" height="22" fill="#B59264" fill-opacity="0.45"/>
+  <rect x="378" y="460" width="44" height="50" rx="6" fill="#185C37"/>
+</svg>

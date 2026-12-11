@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { LanguageProvider } from '../context/LanguageContext';
@@ -11,18 +11,6 @@ vi.mock('../services/domainServices', () => ({
     me: vi.fn().mockRejectedValue(new Error('Not logged in')),
     login: vi.fn(),
     logout: vi.fn(),
-  },
-  publicApi: {
-    getOverview: vi.fn().mockResolvedValue({
-      stats: {
-        verifiedSuppliers: 5,
-        sustainableProducts: 7,
-        completedCorporateOrders: 0,
-        verifiedSustainabilityRecords: 7,
-      },
-      featuredProducts: [],
-      testimonials: [],
-    }),
   },
   notificationApi: {
     list: vi.fn().mockResolvedValue({ notifications: [], unreadCount: 0 }),
@@ -40,13 +28,18 @@ const renderAt = (route) =>
     </MemoryRouter>
   );
 
-describe('CraftConnect AI Frontend Routing & Public Views', () => {
-  test('Renders Landing Page with main heading and live stats', async () => {
+describe('CraftConnect AI Frontend Routing & Landing Page', () => {
+  test('Renders clean Landing Page without Discover Sustainable Finds section', async () => {
     renderAt('/');
-    expect(await screen.findByText(/Smarter Corporate Gifting\. Greener Connections\./i)).toBeInTheDocument();
-    await waitFor(() => {
-      expect(screen.getByText('5')).toBeInTheDocument();
-    });
+    expect(
+      await screen.findByText(/Thoughtful Gifts\. Sustainable Choices\. Smarter Procurement\./i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Corporate Gifting, Made Simpler\./i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Connecting Businesses with Sustainable Makers\./i })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Discover Sustainable Finds/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Explore All Products/i)).not.toBeInTheDocument();
   });
 
   test('Redirects unauthenticated users away from protected customer portal to login', async () => {

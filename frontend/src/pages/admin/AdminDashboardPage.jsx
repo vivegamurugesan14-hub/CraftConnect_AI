@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
-import { Building2, Factory, Package, ShoppingCart } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+import { Building2, Factory, Package, ShoppingCart, UserCheck } from 'lucide-react';
 import { adminApi } from '../../services/domainServices';
 import {
   AlertBanner,
@@ -10,9 +10,7 @@ import {
   LoadingSkeleton,
   StatCard,
 } from '../../components/common/UI';
-import { formatCategoryLabel, formatCurrency, formatDate } from '../../utils/formatters';
-
-const COLORS = ['#14532d', '#15803d', '#10b981', '#0ea5e9', '#f59e0b'];
+import { formatCurrency, formatDate } from '../../utils/formatters';
 
 export const AdminDashboardPage = () => {
   const [data, setData] = useState(null);
@@ -27,7 +25,7 @@ export const AdminDashboardPage = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <LoadingSkeleton rows={5} />;
+  if (loading) return <LoadingSkeleton rows={4} />;
 
   const s = data?.stats || {};
 
@@ -35,95 +33,56 @@ export const AdminDashboardPage = () => {
     <div className="space-y-6">
       {error && <AlertBanner type="error" message={error} />}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Corporate Buyers" value={s.totalCustomers ?? 0} icon={Building2} />
-        <StatCard
-          label="Suppliers (Approved / Pending)"
-          value={`${s.approvedSuppliers ?? 0} / ${s.pendingSuppliers ?? 0}`}
-          hint={`Total: ${s.totalSuppliers ?? 0}`}
-          icon={Factory}
-        />
-        <StatCard
-          label="Products (Total / Pending)"
-          value={`${s.totalProducts ?? 0} / ${s.pendingProducts ?? 0}`}
-          icon={Package}
-        />
-        <StatCard
-          label="Procurement Value"
-          value={formatCurrency(s.procurementValue || 0)}
-          hint={`Active: ${s.activeOrders ?? 0} | Completed: ${s.completedOrders ?? 0}`}
-          icon={ShoppingCart}
-        />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <StatCard label="Customers" value={s.totalCustomers ?? 0} icon={Building2} />
+        <StatCard label="Suppliers" value={s.totalSuppliers ?? 0} icon={Factory} />
+        <StatCard label="Pending Verifications" value={s.pendingSuppliers ?? 0} icon={UserCheck} />
+        <StatCard label="Products" value={s.totalProducts ?? 0} icon={Package} />
+        <StatCard label="Active Orders" value={s.activeOrders ?? 0} icon={ShoppingCart} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
-          <CardHeader title="Monthly Platform Order Value" subtitle="Aggregated from real MongoDB MasterOrders" />
+          <CardHeader title="Monthly Order Value" subtitle="Aggregated from corporate orders" />
           <CardBody className="h-64">
             {data?.monthlyOrderTrends?.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.monthlyOrderTrends}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
                   <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                   <YAxis tick={{ fontSize: 12 }} />
                   <Tooltip formatter={(v) => formatCurrency(v)} />
-                  <Bar dataKey="value" fill="#15803d" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="value" fill="#185c37" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex items-center justify-center text-sm text-slate-500">No order trends yet.</div>
+              <div className="h-full flex items-center justify-center text-xs text-stone-500">
+                No order trends recorded yet.
+              </div>
             )}
           </CardBody>
         </Card>
 
         <Card>
-          <CardHeader title="Supplier Category Distribution" />
-          <CardBody className="h-64">
-            {data?.supplierCategoryStats?.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={data.supplierCategoryStats.map((c) => ({ ...c, name: formatCategoryLabel(c.category) }))}
-                    dataKey="count"
-                    nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    outerRadius={85}
-                    label
-                  >
-                    {data.supplierCategoryStats.map((_, idx) => (
-                      <Cell key={idx} fill={COLORS[idx % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
+          <CardHeader title="Recent Platform Activity" />
+          <CardBody>
+            {data?.recentActivities?.length > 0 ? (
+              <div className="divide-y divide-stone-100 text-xs">
+                {data.recentActivities.slice(0, 6).map((act) => (
+                  <div key={act._id} className="py-2.5 flex items-center justify-between gap-4">
+                    <span className="text-stone-700 truncate">
+                      <strong className="text-stone-900">{act.action}</strong> — {act.summary}
+                    </span>
+                    <span className="text-stone-400 shrink-0">{formatDate(act.createdAt)}</span>
+                  </div>
+                ))}
+              </div>
             ) : (
-              <div className="h-full flex items-center justify-center text-sm text-slate-500">No suppliers registered yet.</div>
+              <p className="text-xs text-stone-500">No recent activities.</p>
             )}
           </CardBody>
         </Card>
       </div>
-
-      <Card>
-        <CardHeader title="Recent Platform Audit Activity" />
-        <CardBody>
-          {data?.recentActivities?.length > 0 ? (
-            <div className="divide-y divide-slate-100 text-xs">
-              {data.recentActivities.map((act) => (
-                <div key={act._id} className="py-2.5 flex items-center justify-between gap-4">
-                  <div>
-                    <span className="font-semibold text-slate-900">{act.action}</span> — {act.summary}
-                  </div>
-                  <span className="text-slate-400 shrink-0">{formatDate(act.createdAt)}</span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="text-xs text-slate-500">No activities recorded yet.</p>
-          )}
-        </CardBody>
-      </Card>
     </div>
   );
 };
