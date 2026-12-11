@@ -23,6 +23,12 @@ export const errorHandler = (err, _req, res, _next) => {
     details = Object.values(err.errors).map((e) => ({ field: e.path, message: e.message }));
   }
 
+  if (env.nodeEnv === 'production' && statusCode >= 500) {
+    console.error('[ErrorHandler] Internal server error:', err.name || 'Error');
+    message = 'Internal Server Error';
+    details = null;
+  }
+
   if (env.nodeEnv === 'development' && statusCode >= 500) {
     console.error('[ErrorHandler]', err);
   }

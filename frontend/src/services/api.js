@@ -1,6 +1,18 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+const configuredBackendUrl = (import.meta.env.VITE_API_URL || '')
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
+const legacyApiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const legacyBackendUrl = /^https?:\/\//i.test(legacyApiBaseUrl)
+  ? legacyApiBaseUrl.replace(/\/api$/i, '')
+  : '';
+
+export const API_BASE_URL = configuredBackendUrl
+  ? `${configuredBackendUrl}/api`
+  : legacyApiBaseUrl || '/api';
+export const SOCKET_BASE_URL =
+  import.meta.env.VITE_SOCKET_URL || configuredBackendUrl || legacyBackendUrl;
 
 const api = axios.create({
   baseURL: API_BASE_URL,

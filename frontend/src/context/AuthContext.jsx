@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
+import { SOCKET_BASE_URL } from '../services/api';
 import { authApi, notificationApi } from '../services/domainServices';
 
 const AuthContext = createContext(null);
@@ -47,7 +48,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (!user?._id) return undefined;
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+    const socketUrl = SOCKET_BASE_URL || window.location.origin;
     const socket = io(socketUrl, { withCredentials: true, transports: ['websocket', 'polling'] });
     socket.on('notification:new', (notif) => {
       setNotifications((prev) => [notif, ...prev]);

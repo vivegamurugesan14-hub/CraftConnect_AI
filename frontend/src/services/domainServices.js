@@ -1,4 +1,4 @@
-import api from './api';
+import api, { API_BASE_URL } from './api';
 
 export const publicApi = {
   getOverview: () => api.get('/public/overview').then((r) => r.data.data),
@@ -88,7 +88,7 @@ export const orderApi = {
   cancelOrder: (id, data) => api.post(`/orders/${id}/cancel`, data).then((r) => r.data.data),
   getAlternatives: (poId) => api.get(`/orders/purchase-orders/${poId}/alternatives`).then((r) => r.data.data),
   replaceSupplier: (poId, data) => api.post(`/orders/purchase-orders/${poId}/replace`, data).then((r) => r.data.data),
-  downloadPdfUrl: (id) => `${import.meta.env.VITE_API_BASE_URL || '/api'}/orders/${id}/pdf`,
+  downloadPdfUrl: (id) => `${API_BASE_URL}/orders/${id}/pdf`,
   submitSample: (data) => api.post('/sample-approvals', data).then((r) => r.data.data),
   listSamples: (params) => api.get('/sample-approvals', { params }).then((r) => r.data.data),
   reviewSample: (id, data) => api.patch(`/sample-approvals/${id}/status`, data).then((r) => r.data.data),

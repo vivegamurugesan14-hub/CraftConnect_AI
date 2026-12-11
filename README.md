@@ -96,8 +96,10 @@ npm run build
 
 ## Deployment
 
-- **Frontend (Vercel):** Connect `frontend/`, set `VITE_API_BASE_URL` and `VITE_SOCKET_URL`. Includes `frontend/vercel.json` SPA rewrite config.
-- **Backend & ML Service (Render):** Blueprint provided in `render.yaml`. Set `MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `CLOUDINARY_*`, and `CORS_ORIGIN`.
+- **Frontend (Vercel):** Import `frontend/` as the project root, run `npm run build`, and publish `dist/`. Set `VITE_API_URL` to the Render backend origin (without `/api`); optionally set `VITE_SOCKET_URL` to the same origin. `frontend/vercel.json` provides the SPA rewrite.
+- **Backend and ML service (Render):** Use the root `render.yaml` Blueprint. The Node service uses `backend/`, `npm ci`, and `npm start`; the Python ML service uses `ml-service/`. Configure `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), `CLIENT_URL`, `CORS_ORIGIN` (the exact Vercel origin, no trailing slash), `GEMINI_API_KEY`, `CLOUDINARY_*`, and `ML_SERVICE_URL` (the ML service URL). Render supplies `PORT`. Production startup fails closed if MongoDB, JWT, CORS, Gemini, or Cloudinary configuration is missing.
+- **Authentication:** Production cookies remain HttpOnly, Secure, and SameSite=None for the cross-site Vercel/Render setup. The frontend API client sends credentials. Set `CLIENT_URL` and `CORS_ORIGIN` to the deployed Vercel origin.
+- **Environment files:** Keep real values in provider environment settings or ignored local `.env` files. Commit only the `.env.example` templates. Production does not run demo seeding; use an existing production admin account.
 
 ---
 
