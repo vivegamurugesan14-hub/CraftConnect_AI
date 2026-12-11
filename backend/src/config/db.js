@@ -8,9 +8,16 @@ let memoryServer = null;
 export const connectDB = async (uriOverride = null) => {
   const targetUri = uriOverride || env.mongodbUri;
 
-  if (targetUri && !targetUri.includes('<username>')) {
-    await mongoose.connect(targetUri);
-    return { mode: 'mongodb', uri: targetUri };
+  if (
+    targetUri &&
+    !targetUri.includes('<username>') &&
+    (uriOverride || env.nodeEnv !== 'test')
+  ) {
+    await mongoose.connect(targetUri, {
+      serverSelectionTimeoutMS: 15000,
+      connectTimeoutMS: 10000,
+    });
+    return { mode: 'mongodb' };
   }
 
   if (env.useInMemoryDbFallback || env.nodeEnv === 'test') {
@@ -26,7 +33,7 @@ export const connectDB = async (uriOverride = null) => {
     });
     const memUri = memoryServer.getUri();
     await mongoose.connect(memUri);
-    return { mode: 'in-memory', uri: memUri };
+    return { mode: 'in-memory' };
   }
 
   throw new Error(

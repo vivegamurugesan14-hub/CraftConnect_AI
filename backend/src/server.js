@@ -37,17 +37,40 @@ const validateProductionConfig = () => {
   }
 };
 
+let startupOperation = 'module initialization';
+
+const redactStartupDetails = (value) => {
+  let details = String(value ?? '');
+  const secrets = [
+    env.mongodbUri,
+    env.jwtSecret,
+    env.geminiApiKey,
+    env.cloudinaryApiKey,
+    env.cloudinaryApiSecret,
+  ].filter(Boolean);
+
+  details = details.replace(/mongodb(?:\+srv)?:\/\/[^\s"'<>]+/gi, '[REDACTED_MONGODB_URI]');
+  for (const secret of secrets) {
+    details = details.split(secret).join('[REDACTED]');
+  }
+  return details;
+};
+
 const startServer = async () => {
+  startupOperation = 'production configuration validation';
   validateProductionConfig();
 
+  startupOperation = 'MongoDB connection';
   const dbInfo = await connectDB();
   console.log(`[DB] Connected (${dbInfo.mode})`);
 
   if (dbInfo.mode === 'in-memory' && env.nodeEnv === 'development') {
+    startupOperation = 'development seed initialization';
     const summary = await seedDemoData({ clearExisting: false });
     console.log('[Seed] Populated in-memory development demo data:', summary);
   }
 
+  startupOperation = 'HTTP and Socket.IO server initialization';
   const server = http.createServer(app);
   const io = new SocketIOServer(server, {
     cors: {
@@ -82,20 +105,32 @@ const startServer = async () => {
 
   setSocketIO(io);
 
-  server.listen(env.port, () => {
-    console.log(`[Server] CraftConnect AI backend running on port ${env.port} (${env.nodeEnv})`);
+  startupOperation = 'HTTP server listen';
+  await new Promise((resolve, reject) => {
+    const onError = (error) => {
+      server.removeListener('listening', onListening);
+      reject(error);
+    };
+    const onListening = () => {
+      server.removeListener('error', onError);
+      resolve();
+    };
+
+    server.once('error', onError);
+    server.once('listening', onListening);
+    server.listen(env.port);
   });
+
+  console.log(`[Server] CraftConnect AI backend running on port ${env.port} (${env.nodeEnv})`);
 };
 
 startServer().catch((err) => {
-  if (env.nodeEnv === 'production') {
-    if (err.name === 'ProductionConfigurationError') {
-      console.error('[Startup Error]', err.message);
-    } else {
-      console.error('[Startup Error] Backend failed during startup; check configuration and database availability.');
-    }
-  } else {
-    console.error('[Startup Error]', err);
-  }
+  console.error('[Startup Error]', {
+    operation: startupOperation,
+    name: redactStartupDetails(err?.name || 'Error'),
+    message: redactStartupDetails(err?.message || err),
+    code: err?.code ? redactStartupDetails(err.code) : undefined,
+    stack: err?.stack ? redactStartupDetails(err.stack) : undefined,
+  });
   process.exit(1);
 });
