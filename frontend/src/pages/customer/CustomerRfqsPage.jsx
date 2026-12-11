@@ -121,11 +121,10 @@ export const CustomerRfqsPage = () => {
                 key={r._id}
                 type="button"
                 onClick={() => openComparison(r._id)}
-                className={`w-full text-left p-4 rounded-xl border transition ${
-                  selectedRfqId === r._id
+                className={`w-full text-left p-4 rounded-xl border transition ${selectedRfqId === r._id
                     ? 'bg-emerald-50 border-forest-700'
                     : 'bg-white border-slate-200 hover:border-slate-300'
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold text-slate-900">{r.rfqNumber}</span>
@@ -192,11 +191,10 @@ export const CustomerRfqsPage = () => {
                                 return (
                                   <div
                                     key={q.quotationId}
-                                    className={`p-4 rounded-xl border transition ${
-                                      isChosen
+                                    className={`p-4 rounded-xl border transition ${isChosen
                                         ? 'border-forest-700 bg-emerald-50/40'
                                         : 'border-slate-200 bg-white'
-                                    }`}
+                                      }`}
                                   >
                                     <div className="flex flex-wrap items-start justify-between gap-3">
                                       <div>
