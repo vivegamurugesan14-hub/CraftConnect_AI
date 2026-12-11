@@ -28,6 +28,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import publicRoutes from './routes/publicRoutes.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(
   helmet({

@@ -23,11 +23,12 @@ const validateProductionConfig = () => {
   if (env.useInMemoryDbFallback) {
     invalidVariables.push('USE_IN_MEMORY_DB_FALLBACK must be false');
   }
+
   if (!env.geminiApiKey) {
-    invalidVariables.push('GEMINI_API_KEY');
+    console.warn('[Config Warning] GEMINI_API_KEY is not set; AI endpoints will use deterministic fallback.');
   }
   if (!env.cloudinaryCloudName || !env.cloudinaryApiKey || !env.cloudinaryApiSecret) {
-    invalidVariables.push('CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET');
+    console.warn('[Config Warning] Cloudinary credentials are not set; uploads will use ephemeral local storage.');
   }
 
   if (invalidVariables.length > 0) {
