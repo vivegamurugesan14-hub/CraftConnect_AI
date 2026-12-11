@@ -12,18 +12,20 @@ const validateProductionConfig = () => {
 
   const invalidVariables = [];
   if (!env.mongodbUri || env.mongodbUri.includes('<username>')) {
-    invalidVariables.push('MONGODB_URI');
+    invalidVariables.push('MONGODB_URI (or MONGO_URI)');
   }
   if (env.jwtSecret.length < 32) {
     invalidVariables.push('JWT_SECRET (minimum 32 characters)');
-  }
-  if (env.corsOrigins.length === 0 || env.corsOrigins.includes('*')) {
-    invalidVariables.push('CORS_ORIGIN (explicit frontend origin required)');
   }
   if (env.useInMemoryDbFallback) {
     invalidVariables.push('USE_IN_MEMORY_DB_FALLBACK must be false');
   }
 
+  if (env.corsOrigins.length === 0 || env.corsOrigins.includes('*')) {
+    console.warn(
+      '[Config Warning] CORS_ORIGIN / CLIENT_URL is not set with an explicit frontend URL; cross-origin browser requests will be blocked until configured.'
+    );
+  }
   if (!env.geminiApiKey) {
     console.warn('[Config Warning] GEMINI_API_KEY is not set; AI endpoints will use deterministic fallback.');
   }
@@ -58,9 +60,11 @@ const redactStartupDetails = (value) => {
 };
 
 const startServer = async () => {
+  console.log(`[Startup] 1/4 Validating configuration (${env.nodeEnv})...`);
   startupOperation = 'production configuration validation';
   validateProductionConfig();
 
+  console.log('[Startup] 2/4 Connecting to MongoDB...');
   startupOperation = 'MongoDB connection';
   const dbInfo = await connectDB();
   console.log(`[DB] Connected (${dbInfo.mode})`);
@@ -71,6 +75,7 @@ const startServer = async () => {
     console.log('[Seed] Populated in-memory development demo data:', summary);
   }
 
+  console.log('[Startup] 3/4 Initializing HTTP and Socket.IO server...');
   startupOperation = 'HTTP and Socket.IO server initialization';
   const server = http.createServer(app);
   const io = new SocketIOServer(server, {
@@ -106,6 +111,7 @@ const startServer = async () => {
 
   setSocketIO(io);
 
+  console.log(`[Startup] 4/4 Binding HTTP server to port ${env.port}...`);
   startupOperation = 'HTTP server listen';
   await new Promise((resolve, reject) => {
     const onError = (error) => {
@@ -126,12 +132,12 @@ const startServer = async () => {
 };
 
 startServer().catch((err) => {
-  console.error('[Startup Error]', {
-    operation: startupOperation,
-    name: redactStartupDetails(err?.name || 'Error'),
-    message: redactStartupDetails(err?.message || err),
-    code: err?.code ? redactStartupDetails(err.code) : undefined,
-    stack: err?.stack ? redactStartupDetails(err.stack) : undefined,
-  });
-  process.exit(1);
+  const safeName = redactStartupDetails(err?.name || 'Error');
+  const safeMessage = redactStartupDetails(err?.message || err);
+  const safeStack = err?.stack ? redactStartupDetails(err.stack) : '';
+  console.error(`[Startup Error] Failed during "${startupOperation}": ${safeName}: ${safeMessage}`);
+  if (safeStack) {
+    console.error(safeStack);
+  }
+  process.exitCode = 1;
 });
