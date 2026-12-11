@@ -1,0 +1,80 @@
+{
+  "brand": "CraftConnect AI",
+  "tagline": "Smarter Corporate Gifting. Greener Connections.",
+  "heroSubtitle": "AI-powered sustainable corporate gifting and intelligent bulk procurement connecting enterprises with verified artisans, eco-friendly manufacturers, and organic brands.",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "howItWorks": "How It Works",
+    "categories": "Supplier Categories",
+    "sustainability": "Sustainability",
+    "marketplace": "Marketplace",
+    "contact": "Contact",
+    "login": "Sign In",
+    "registerCustomer": "Corporate Buyer",
+    "registerSupplier": "Join as Supplier",
+    "dashboard": "Dashboard",
+    "logout": "Sign Out"
+  },
+  "actions": {
+    "getStarted": "Get Started",
+    "exploreProducts": "Explore Products",
+    "createRequirement": "Create Gifting Requirement",
+    "analyzeWithAi": "Analyze with Gemini AI",
+    "generateHampers": "Generate AI Hampers",
+    "requestRfq": "Request Supplier Quotations",
+    "saveHamper": "Save Hamper",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "approve": "Approve",
+    "reject": "Reject",
+    "downloadPdf": "Download Consolidated PDF"
+  },
+  "customerNav": {
+    "dashboard": "Dashboard",
+    "marketplace": "Marketplace",
+    "requirements": "Gifting Requirements",
+    "rfqs": "RFQs & Quotations",
+    "orders": "Corporate Orders",
+    "approvals": "Company Approvals",
+    "companyProfile": "Company Profile"
+  },
+  "supplierNav": {
+    "dashboard": "Dashboard",
+    "products": "My Products",
+    "rfqs": "RFQs & Quotes",
+    "orders": "Purchase Orders",
+    "capacity": "Capacity Planner",
+    "profile": "Supplier Profile"
+  },
+  "adminNav": {
+    "dashboard": "Overview",
+    "suppliers": "Supplier Verification",
+    "products": "Product Moderation",
+    "sustainability": "Sustainability Review",
+    "orders": "Orders & Recovery",
+    "analytics": "Analytics & Risk",
+    "auditLogs": "Audit Logs",
+    "settings": "Ranking Weights"
+  },
+  "requirements": {
+    "title": "Corporate Gifting Requirement",
+    "nlTab": "Natural Language AI",
+    "structuredTab": "Structured Form",
+    "nlPlaceholder": "Example: I need 500 eco-friendly corporate gift hampers for our annual company celebration. My budget is ₹1500 per hamper. Include reusable products, organic items and sustainable packaging. Delivery is required within 30 days.",
+    "occasion": "Occasion",
+    "quantity": "Hamper Quantity",
+    "budgetPerHamper": "Budget per Hamper (₹)",
+    "deliveryDeadline": "Delivery Deadline",
+    "packaging": "Packaging Preferences",
+    "customization": "Customization Requirements"
+  },
+  "status": {
+    "verified": "Verified",
+    "pending_verification": "Pending Verification",
+    "supplier_declared": "Supplier Declared",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "pending": "Pending"
+  }
+}
